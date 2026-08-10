@@ -1,0 +1,256 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Radarr - Language Setup ITA / RUS</title> <style> body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; max-width: 1100px; margin: 0 auto; padding: 30px; color: #222; background: #f5f6f8; }
+
+h1, h2, h3 { color: #1f2937; }
+
+h1 { border-bottom: 3px solid #444; padding-bottom: 10px; }
+
+h2 { margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+
+.box { background: #fff; border: 1px solid #d5d9df; border-radius: 8px; padding: 18px 22px; margin: 20px 0; }
+
+.success { border-left: 5px solid #198754; }
+
+.notes { border-left: 5px solid #dc3545; }
+
+.warning { border-left: 5px solid #f0ad4e; }
+
+.danger { border-left: 5px solid #dc3545; }
+
+.info { border-left: 5px solid #0d6efd; }
+
+code, pre { font-family: Consolas, Monaco, monospace; }
+
+code { background: #eef0f3; padding: 2px 5px; border-radius: 4px; }
+
+pre { background: #1e1e1e; color: #eee; padding: 16px; border-radius: 7px; overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; background: white; margin: 20px 0; }
+
+th, td { border: 1px solid #d6d9de; padding: 10px 12px; text-align: left; }
+
+th { background: #e9ecef; }
+
+tr:nth-child(even) { background: #f8f9fa; }
+
+.yes { color: #198754; font-weight: bold; }
+
+.no { color: #dc3545; font-weight: bold; }
+
+.star { font-weight: bold; }
+
+.step { background: #fff; border-radius: 8px; padding: 15px 20px; margin: 15px 0; border: 1px solid #ddd; }
+
+.step-number { font-weight: bold; font-size: 1.1em; }
+
+ul, ol { padding-left: 25px; } </style> </head>
+
+<body>
+
+<h1>Radarr – Italian / Russian Language Configuration</h1>
+
+<div class="box info"> <strong>Configuration Goal</strong> <p> Configure Radarr to accept movies with Italian or Russian audio, prefer multi-language releases, and reject releases exclusively in English or other languages. </p> </div>
+
+<h2>1. Desired Behavior</h2>
+
+<table> <thead> <tr> <th>Languages Present in Release</th> <th>Behavior</th> <th>Priority</th> </tr> </thead> <tbody> <tr> <td>Italian + Russian + English</td> <td class="yes">Accepted and top priority</td> <td>300</td> </tr> <tr> <td>Italian + Russian</td> <td class="yes">Accepted and strongly preferred</td> <td>250</td> </tr> <tr> <td>Italian + English</td> <td class="yes">Accepted and preferred</td> <td>150</td> </tr> <tr> <td>Italian</td> <td class="yes">Accepted</td> <td>100</td> </tr> <tr> <td>Russian</td> <td class="yes">Accepted</td> <td>50</td> </tr> <tr> <td>English Only</td> <td class="no">Rejected</td> <td>0</td> </tr> <tr> <td>Hungarian</td> <td class="no">Rejected</td> <td>0</td> </tr> <tr> <td>Hindi</td> <td class="no">Rejected</td> <td>0</td> </tr> <tr> <td>Unknown Language</td> <td class="no">Rejected</td> <td>0</td> </tr> </tbody> </table>
+
+<div class="box success"> <strong>Core Principle:</strong> A negative score is not used for English. An <strong>ITA + ENG</strong> release must be accepted. Instead, all releases that do not reach the minimum required score are rejected. </div>
+
+<h2>2. Quality Profile</h2>
+
+<p> Go to: </p>
+
+<pre>Settings → Profiles → Quality Profiles</pre>
+
+<p> Open the Quality Profile used for movies, in our case: </p>
+
+<pre>ITA-RUS 2160p 1080p 720p</pre>
+
+<h3>2.1 Main Settings</h3>
+
+<table> <thead> <tr> <th>Field</th> <th>Value</th> </tr> </thead> <tbody> <tr> <td>Name</td> <td><code>ITA-RUS 2160p 1080p 720p</code></td> </tr> <tr> <td>Upgrades Allowed</td> <td>✓ Checked</td> </tr> <tr> <td>Upgrade Until</td> <td><code>HDTV-1080p</code></td> </tr> <tr> <td>Minimum Custom Format Score</td> <td><strong>50</strong></td> </tr> <tr> <td>Upgrade Until Custom Format Score</td> <td><strong>300</strong></td> </tr> <tr> <td>Minimum Custom Format Score Increment</td> <td><strong>1</strong></td> </tr> <tr> <td>Language</td> <td><strong>Any</strong></td> </tr> </tbody> </table>
+
+<div class="box warning"> <strong>Important:</strong> Leave <code>Language = Any</code>. Language handling is managed via Custom Formats. Do not set the Quality Profile language directly to Italian or Russian. </div>
+
+<h2>3. Enabled Qualities</h2>
+
+<p> In the Quality Profile, keep the qualities you want to use enabled. In the current setup: </p>
+
+<table> <thead> <tr> <th>Quality</th> <th>Status</th> </tr> </thead> <tbody> <tr><td>HDTV-1080p</td><td>✓</td></tr> <tr><td>HDTV-2160p</td><td>✓</td></tr> <tr><td>Bluray-1080p</td><td>✓</td></tr> <tr><td>Bluray-720p</td><td>✓</td></tr> <tr><td>WEB 1080p</td><td>✓</td></tr> <tr><td>HDTV-720p</td><td>✓</td></tr> </tbody> </table>
+
+<p> Qualities do not determine the language. Language is handled by the Custom Formats described in the following sections. </p>
+
+<h2>4. Custom Format: ITA</h2>
+
+<div class="step"> <div class="step-number">Step 1</div> <p>Go to:</p> <pre>Settings → Custom Formats → Add Custom Format</pre> <p>Name:</p> <pre>ITA</pre> </div>
+
+<div class="step"> <div class="step-number">Step 2</div> <p>Add a condition:</p> <pre>Condition → Language</pre>
+
+<table> <tr> <th>Field</th> <th>Value</th> </tr> <tr> <td>Name</td> <td>ITA</td> </tr> <tr> <td>Language</td> <td>Italian</td> </tr> <tr> <td>Except Language</td> <td>☐ OFF</td> </tr> <tr> <td>Negate</td> <td>☐ OFF</td> </tr> <tr> <td>Required</td> <td>☑ ON</td> </tr> </table> </div>
+
+<p> The Custom Format <code>ITA</code> matches releases that contain the Italian language. </p>
+
+<h2>5. Custom Format: RUS</h2>
+
+<div class="step"> <div class="step-number">Step 1</div> <p>Create a new Custom Format:</p> <pre>Settings → Custom Formats → Add Custom Format</pre> <p>Name:</p> <pre>RUS</pre> </div>
+
+<div class="step"> <div class="step-number">Step 2</div> <p>Add:</p> <pre>Condition → Language</pre>
+
+<table> <tr> <th>Field</th> <th>Value</th> </tr> <tr> <td>Language</td> <td>Russian</td> </tr> <tr> <td>Except Language</td> <td>☐ OFF</td> </tr> <tr> <td>Negate</td> <td>☐ OFF</td> </tr> <tr> <td>Required</td> <td>☑ ON</td> </tr> </table> </div>
+
+<h2>6. Custom Format: ITA + ENG</h2>
+
+<div class="step"> <div class="step-number">Step 1</div> <p>Create:</p> <pre>ITA + ENG</pre> </div>
+
+<div class="step"> <div class="step-number">Step 2</div> <p>Add <strong>two Language conditions</strong>.</p>
+
+<h3>Condition 1</h3>
+
+<table> <tr><td>Language</td><td>Italian</td></tr> <tr><td>Except Language</td><td>☐ OFF</td></tr> <tr><td>Negate</td><td>☐ OFF</td></tr> <tr><td>Required</td><td>☑ ON</td></tr> </table>
+
+<h3>Condition 2</h3>
+
+<table> <tr><td>Language</td><td>English</td></tr> <tr><td>Except Language</td><td>☐ OFF</td></tr> <tr><td>Negate</td><td>☐ OFF</td></tr> <tr><td>Required</td><td>☑ ON</td></tr> </table> </div>
+
+<div class="box info"> Both conditions are <strong>Required</strong>. Therefore, the Custom Format is only applied when the release contains both Italian and English. </div>
+
+<h2>7. Custom Format: ITA + RUS</h2>
+
+<div class="step"> <div class="step-number">Step 1</div> <p>Create:</p> <pre>ITA + RUS</pre> </div>
+
+<div class="step"> <div class="step-number">Step 2</div> <p>Add two Language conditions.</p>
+
+<h3>Condition 1</h3>
+
+<table> <tr><td>Language</td><td>Italian</td></tr> <tr><td>Except Language</td><td>☐ OFF</td></tr> <tr><td>Negate</td><td>☐ OFF</td></tr> <tr><td>Required</td><td>☑ ON</td></tr> </table>
+
+<h3>Condition 2</h3>
+
+<table> <tr><td>Language</td><td>Russian</td></tr> <tr><td>Except Language</td><td>☐ OFF</td></tr> <tr><td>Negate</td><td>☐ OFF</td></tr> <tr><td>Required</td><td>☑ ON</td></tr> </table> </div>
+
+<div class="box info"> Here as well, both conditions must be met: <strong>Italian AND Russian</strong>. </div>
+
+<h2>8. Assigning Custom Formats to the Quality Profile</h2>
+
+<p> Go back to the profile: </p>
+
+<pre>Settings → Profiles → Quality Profiles → ITA-RUS 2160p 1080p 720p</pre>
+
+<p> In the <strong>Custom Formats</strong> section, set: </p>
+
+<table> <thead> <tr> <th>Custom Format</th> <th>Score</th> </tr> </thead> <tbody> <tr> <td><strong>ITA</strong></td> <td><strong>+100</strong></td> </tr> <tr> <td><strong>RUS</strong></td> <td><strong>+50</strong></td> </tr> <tr> <td><strong>ITA + ENG</strong></td> <td><strong>+50</strong></td> </tr> <tr> <td><strong>ITA + RUS</strong></td> <td><strong>+100</strong></td> </tr> </tbody> </table>
+
+<h2>9. How Scores Are Calculated</h2>
+
+<p> Radarr sums up the scores of all Custom Formats matching the release. </p>
+
+<h3>Italian Only</h3>
+
+<pre> ITA +100 RUS 0 ITA + ENG 0 ITA + RUS 0
+
+Total 100 </pre>
+
+<p><strong>Result: Accepted.</strong></p>
+
+<h3>Russian Only</h3>
+
+<pre> ITA 0 RUS +50 ITA + ENG 0 ITA + RUS 0
+
+Total 50 </pre>
+
+<p><strong>Result: Accepted.</strong></p>
+
+<h3>Italian + English</h3>
+
+<pre> ITA +100 RUS 0 ITA + ENG +50 ITA + RUS 0
+
+Total 150 </pre>
+
+<p><strong>Result: Accepted and preferred over ITA-only.</strong></p>
+
+<h3>Italian + Russian</h3>
+
+<pre> ITA +100 RUS +50 ITA + ENG 0 ITA + RUS +100
+
+Total 250 </pre>
+
+<p><strong>Result: Strongly preferred.</strong></p>
+
+<h3>Italian + Russian + English</h3>
+
+<pre> ITA +100 RUS +50 ITA + ENG +50 ITA + RUS +100
+
+Total 300 </pre>
+
+<p> <strong>Result: Top priority.</strong> </p>
+
+<h2>10. How Unwanted Releases Are Blocked</h2>
+
+<p> The profile uses: </p>
+
+<pre>Minimum Custom Format Score = 50</pre>
+
+<p> Therefore, a release that contains neither Italian nor Russian will not reach the minimum threshold. </p>
+
+<table> <thead> <tr> <th>Release</th> <th>Score</th> <th>Result</th> </tr> </thead> <tbody> <tr> <td>English Only</td> <td>0</td> <td class="no">❌ Rejected</td> </tr> <tr> <td>Hungarian Only</td> <td>0</td> <td class="no">❌ Rejected</td> </tr> <tr> <td>Hindi Only</td> <td>0</td> <td class="no">❌ Rejected</td> </tr> <tr> <td>Unknown</td> <td>0</td> <td class="no">❌ Rejected</td> </tr> <tr> <td>Russian Only</td> <td>50</td> <td class="yes">✅ Accepted</td> </tr> <tr> <td>Italian Only</td> <td>100</td> <td class="yes">✅ Accepted</td> </tr> </tbody> </table>
+
+<div class="box warning"> <strong>Do not create an "English -100" Custom Format.</strong> <p> It is unnecessary and incorrect for this goal: an ITA + ENG release must be accepted. Blocking English-only releases is handled by the threshold <code>Minimum Custom Format Score = 50</code>. </p> </div>
+
+<h2>11. Movie Upgrades</h2>
+
+<p> The following settings are active: </p>
+
+<pre> Upgrades Allowed = ON
+
+Upgrade Until = HDTV-1080p
+
+Upgrade Until Custom Format Score = 300 </pre>
+
+<p> As a result, Radarr can progressively upgrade a release when it finds a version with a higher Custom Format score, up to the maximum targeted score of <strong>300</strong>. </p>
+
+<h3>Example</h3>
+
+<ol> <li>Radarr finds an ITA release → <strong>100</strong>.</li> <li>Later, it finds ITA + ENG → <strong>150</strong>.</li> <li>Later, it finds ITA + RUS → <strong>250</strong>.</li> <li>Finally, it finds ITA + RUS + ENG → <strong>300</strong>.</li> <li>At 300, it has reached the maximum designated Custom Format Score.</li> </ol>
+
+<h2>12. Verification with Interactive Search</h2>
+
+<p> To verify the configuration: </p>
+
+<pre> Movies → select the movie → Interactive Search </pre>
+
+<p> In the score column, you should see values consistent with the detected languages. </p>
+
+<p> For example, the release: </p>
+
+<pre> Pirates of the Caribbean At World's End 2007 ITA ENG 1080p x265 Paso77 </pre>
+
+<p> is detected as <strong>Multi-Language</strong>, and with the current configuration, it must result in: </p>
+
+<pre> ITA +100 ITA + ENG +50
+
+Total +150 </pre>
+
+<p> English-only releases must remain at: </p>
+
+<pre> 0 </pre>
+
+<p> and therefore fall below: </p>
+
+<pre> Minimum Custom Format Score = 50 </pre>
+
+<div class="box success"> <strong>Verified Configuration:</strong> The observed behavior in Interactive Search is consistent with this configuration: ITA + ENG releases are evaluated at <strong>+150</strong>, while English-only releases remain at <strong>0</strong>. </div>
+
+<h2>13. Complete Final Configuration</h2>
+
+<table> <thead> <tr> <th>Parameter</th> <th>Final Value</th> </tr> </thead> <tbody> <tr> <td>Quality Profile</td> <td>ITA-RUS 2160p 1080p 720p</td> </tr> <tr> <td>Language</td> <td><strong>Any</strong></td> </tr> <tr> <td>Upgrades Allowed</td> <td><strong>ON</strong></td> </tr> <tr> <td>Upgrade Until</td> <td><strong>HDTV-1080p</strong></td> </tr> <tr> <td>Minimum Custom Format Score</td> <td><strong>50</strong></td> </tr> <tr> <td>Upgrade Until Custom Format Score</td> <td><strong>300</strong></td> </tr> <tr> <td>Minimum Custom Format Score Increment</td> <td><strong>1</strong></td> </tr> <tr> <td>ITA</td> <td><strong>+100</strong></td> </tr> <tr> <td>RUS</td> <td><strong>+50</strong></td> </tr> <tr> <td>ITA + ENG</td> <td><strong>+50</strong></td> </tr> <tr> <td>ITA + RUS</td> <td><strong>+100</strong></td> </tr> </tbody> </table>
+
+<h2>14. Final Ranking</h2>
+
+<table> <thead> <tr> <th>Priority</th> <th>Languages</th> <th>Score</th> <th>Download</th> </tr> </thead> <tbody> <tr> <td>1</td> <td>🇮🇹 🇷🇺 🇬🇧 ITA + RUS + ENG</td> <td><strong>300</strong></td> <td class="yes">✓</td> </tr> <tr> <td>2</td> <td>🇮🇹 🇷🇺 ITA + RUS</td> <td><strong>250</strong></td> <td class="yes">✓</td> </tr> <tr> <td>3</td> <td>🇮🇹 🇬🇧 ITA + ENG</td> <td><strong>150</strong></td> <td class="yes">✓</td> </tr> <tr> <td>4</td> <td>🇮🇹 ITA</td> <td><strong>100</strong></td> <td class="yes">✓</td> </tr> <tr> <td>5</td> <td>🇷🇺 RUS</td> <td><strong>50</strong></td> <td class="yes">✓</td> </tr> <tr> <td>—</td> <td>🇬🇧 ENG only</td> <td><strong>0</strong></td> <td class="no">✗</td> </tr> <tr> <td>—</td> <td>🇭🇺 Hungarian</td> <td><strong>0</strong></td> <td class="no">✗</td> </tr> <tr> <td>—</td> <td>🇮🇳 Hindi</td> <td><strong>0</strong></td> <td class="no">✗</td> </tr> <tr> <td>—</td> <td>Unknown</td> <td><strong>0</strong></td> <td class="no">✗</td> </tr> </tbody> </table>
+
+<div class="box success"> <h3>Result</h3> <p> Radarr will preferentially look for releases with Italian and Russian, accept Italian or Russian individually, accept Italian + English, and automatically reject releases that contain neither Italian nor Russian. </p> </div>
+
+<div class="box notes"> <h3>Please Note</h3> <ol> <li> <a href="[https://chatgpt.com/c/6a6a6bc2-6eac-83eb-a988-3c204f55c657](https://chatgpt.com/c/6a6a6bc2-6eac-83eb-a988-3c204f55c657)"><em>Radarr language configuration</em></a> </li> <li> <a href="[https://chatgpt.com/share/6a6a66f2-5984-83eb-aa3f-33cce6c1fbd4](https://chatgpt.com/share/6a6a66f2-5984-83eb-aa3f-33cce6c1fbd4)"><em>ARR stack configuration</em></a> </li> </ol>	 </div>
+
+</body> </html>
+
